@@ -1,6 +1,3 @@
-Getting Started
-===============
-
 The `FluentJdbc` class provides the central API you use to perform SQL 
 operations.  See the [Javadocs] (http://soulwing.github.io/fluent-jdbc/maven-site/apidocs/)
 for full details of the API.  
