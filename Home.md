@@ -9,4 +9,4 @@ This is the place to find documentation on how to use Fluent JDBC.
 * [JDBC Exception Handling] (JDBC-Exception-Handling)
 * [Using a Single Connection] (Using-a-Single-Connection)
 * [Logging SQL Statements] (Logging-SQL-Statements)
-
+* [API Javadocs] (http://soulwing.github.io/fluent-jdbc/maven-site/apidocs/)
