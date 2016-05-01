@@ -7,7 +7,10 @@ Because _every_ call object supports [repeated execution] (Performing-Queries-an
 
 The JDBC specification allows the use of a vendor-independent syntax to call stored procedures, in addition to whatever call syntax is supported by your JDBC driver vendor. See the Javadocs for [CallableStatement] (http://docs.oracle.com/javase/7/docs/api/java/sql/CallableStatement.html) for details. For the sake of simplicity, the examples shown below use the vendor independent syntax, but you could also use whatever syntax is supported by the JDBC vendor in your own code.
 
-### Passing IN and OUT parameters
+* [Passing IN and OUT Parameters] (#passing-in-and-out-parameters)
+* [Procedures that Implicitly Return Result Sets] (#procedures-that-implicit-return-result-sets)
+
+## Passing IN and OUT parameters
 
 The following example calls a stored procedure named `add_person` that has three parameters. The declaration in ANSI SQL might look something like this:
 
@@ -30,7 +33,7 @@ try (SQLCall call = jdbc.call("{ call add_person(?, ?, ?) }")) {
 
 As shown in the example, we can easily retrieve the values of OUT or INOUT parameters using the `getOutParameter` method.  In this example, we specify the parameter by position. Some JDBC drivers allow the parameters to be retrieved by name -- the `getOutParameter` method has an overload that takes a parameter name as a string for this purpose.
 
-### Procedures that Implicitly Return Result Sets
+## Procedures that Implicitly Return Result Sets
 
 Some JDBC drivers return open cursors as `ResultSet` objects. In ANSI SQL, a procedure that returns a cursor as a result set might be written like this:
 
