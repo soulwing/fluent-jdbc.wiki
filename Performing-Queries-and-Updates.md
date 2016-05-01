@@ -29,7 +29,7 @@ List<Person> person = jdbc.queryForType(Person.class)
                            return person;
                          }
                      })
-    .retrieveList(Parameter.with(minAge);
+    .retrieveList(Parameter.with(minAge));
 ```
 
 The `RowMapper` is invoked once for each row, and is provided with a JDBC `ResultSet` positioned on the current row and the index of the row (starting at 1).
