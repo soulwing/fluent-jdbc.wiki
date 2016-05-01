@@ -5,7 +5,7 @@ The most common plain old SQL tasks are those that involve executing DDL stateme
   * [Using Auto-Commit During Script Execution] (#using-auto-commit-during-script-execution)
   * [Ignoring Errors During Script Execution] (#ignoring-errors-during-script-execution)
 
-## Executing a single SQL statement
+## Executing a Single SQL statement
 
 You can easily execute a statement in a string literal.
 ```
