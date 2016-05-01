@@ -1,12 +1,18 @@
 Fluent JDBC provides an API that is based on the *builder* and *command* patterns for executing queries and updates.
 
-* [Retrieving Rows] (#retrieving-rows)
+* [Performing Queries] (#performing-queries)
+  * [Retrieving and Mapping Rows] (#retrieving-and-mapping-rows)
+  * [Single Row Queries] (#single-row-queries)
+  * [Manipulating Result Sets Using a `ResultSetHandler`] (#manipulating-result-sets-using-a-resultsethandler)
+* [Performing Updates] (#performing-updates)
+* [Executing Queries and Updates Repeatedly] (#executing-queries-and-updates-repeatedly)
+* [Using Files for SQL for Queries and Updates] (#using-files-for-sql-queries-and-updates)
 
 ## Performing Queries
 
 Fluent JDBC provides support for multi-row and single-row queries, with many conveniences for common use cases.
 
-### Retrieving Rows
+### Retrieving and Mapping Rows
 
 When invoking a query that returns multiple rows, Fluent JDBC allows you to easily map column values to create a list of Java objects that correspond to each row of data returned by the query.  The `RowMapper` interface allows you to define how row contents should be used to create instances of almost any object type:
 
@@ -133,24 +139,13 @@ The `update` method returns the number of rows affected by the given statement.
 
 ## Executing Queries and Updates Repeatedly
 
-Normally, Fluent JDBC closes the underlying JDBC statement and database 
-connection after the statement has been executed (using `execute`, 
-`retrieveList`, or `retrieveValue`) and the result has been retrieved. 
+Normally, Fluent JDBC closes the underlying JDBC statement and database connection after the statement has been executed (using `execute`, `retrieveList`, or `retrieveValue`) and the result has been retrieved. 
 
-However, sometimes you want to query or update the database repeatedly, using
-the same statement, with different parameters.  For these situations, the query 
-and update builders provide a `repeatedly` method which is used to configure
-the query or update so that it can be executed as many times as needed.
+However, sometimes you want to query or update the database repeatedly, using the same statement, with different parameters.  For these situations, the query and update builders provide a `repeatedly` method which is used to configure the query or update so that it can be executed as many times as needed.
 
-When configured for repeated execution, the SQL is parsed once, and
-the resulting JDBC statement object and associated connection are cached until
-the query or update is closed. This allows you to repeatedly execute the
-SQL statement, while passing different parameters to be bound before each 
-execution of the the prepared statement.
+When configured for repeated execution, the SQL is parsed once, and the resulting JDBC statement object and associated connection are cached until the query or update is closed. This allows you to repeatedly execute the SQL statement, while passing different parameters to be bound before each execution of the the prepared statement.
 
-Suppose you are importing information from a CSV file. For each
-line in the CSV file, you want to execute the same `INSERT` statement, with
-different values. This could be accomplished as follows:
+Suppose you are importing information from a CSV file. For each line in the CSV file, you want to execute the same `INSERT` statement, with different values. This could be accomplished as follows:
 
 ```
 final File csvFile = new File("people.csv");
@@ -170,21 +165,12 @@ try (CSVReader reader = new CSVReader(csvFile);
 }
 ```
 
-When a query or updater is configured for repeated execution, you must close
-it when it is no longer needed, so that the database connection and other JDBC 
-objects it holds can be released.  As shown here, a convenient way to make 
-certain it gets closed is to use the Java 7 *try-with-resources* construct.  Of 
-course, you could also accomplish the same thing using a *try-finally* construct,
-in which you explicitly call the `close` method.
+When a query or updater is configured for repeated execution, you must close it when it is no longer needed, so that the database connection and other JDBC  objects it holds can be released.  As shown here, a convenient way to make 
+certain it gets closed is to use the Java 7 *try-with-resources* construct.  Of course, you could also accomplish the same thing using a *try-finally* construct, in which you explicitly call the `close` method.
 
- 
-### Using files for SQL for Queries and Updates
+### Using Files for SQL for Queries and Updates
 
-Just as you can with the `execute` method, you can put your SQL query or
-update statements in files and use an `SQLSource` to access them.  This 
-makes your code cleaner and easier to understand.  Also, with some careful
-organization of your resources, you can easily write code that handles
-multiple database dialects.
+Just as you can with the `execute` method, you can put your SQL query or update statements in files and use an `SQLSource` to access them.  This makes your code cleaner and easier to understand.  Also, with some careful organization of your resources, you can easily write code that handles multiple database dialects.
 
 Using `SQLSource` with the query and update methods is easy: 
 
