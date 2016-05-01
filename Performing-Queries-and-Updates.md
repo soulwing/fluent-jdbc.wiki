@@ -6,7 +6,7 @@ Fluent JDBC provides an API that is based on the *builder* and *command* pattern
   * [Manipulating Result Sets Using a `ResultSetHandler`] (#manipulating-result-sets-using-a-resultsethandler)
 * [Performing Updates] (#performing-updates)
 * [Executing Queries and Updates Repeatedly] (#executing-queries-and-updates-repeatedly)
-* [Using Files for SQL for Queries and Updates] (#using-files-for-sql-queries-and-updates)
+* [Using Files for SQL Queries and Updates] (#using-files-for-sql-queries-and-updates)
 
 ## Performing Queries
 
@@ -168,7 +168,7 @@ try (CSVReader reader = new CSVReader(csvFile);
 When a query or updater is configured for repeated execution, you must close it when it is no longer needed, so that the database connection and other JDBC  objects it holds can be released.  As shown here, a convenient way to make 
 certain it gets closed is to use the Java 7 *try-with-resources* construct.  Of course, you could also accomplish the same thing using a *try-finally* construct, in which you explicitly call the `close` method.
 
-### Using Files for SQL for Queries and Updates
+### Using Files for SQL Queries and Updates
 
 Just as you can with the `execute` method, you can put your SQL query or update statements in files and use an `SQLSource` to access them.  This makes your code cleaner and easier to understand.  Also, with some careful organization of your resources, you can easily write code that handles multiple database dialects.
 
