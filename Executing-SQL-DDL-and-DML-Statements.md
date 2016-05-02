@@ -1,4 +1,4 @@
-The most common plain old SQL tasks are those that involve executing DDL statements (such as `CREATE TABLE`) or DML statements (such as `INSERT INTO`). Using Fluent JDBC, you can not only invoke single SQL statements, but also SQL scripts.
+The most common plain old SQL tasks are those that involve executing DDL statements (such as `CREATE TABLE`) or DML statements (such as `INSERT INTO`). Using Fluent JDBC, you can easily invoke single SQL statements, as well as SQL scripts.
 
 * [Executing a Single SQL Statement] (#executing-a-single-sql-statement)
 * [Executing an SQL Script] (#executing-an-sql-script)
