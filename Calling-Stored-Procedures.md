@@ -51,7 +51,7 @@ END
 Invoking the `find_persons_by_name` procedure can be done using the `call` method as follows:
 
 ```
-try (SQLCall call = jdbc.call("{ call find_persons_by_name(?) }")) {
+try (JdbcCall call = jdbc.call("{ call find_persons_by_name(?) }")) {
   boolean isResultSet = call.execute(Parameter.in("%Nadine%"));
   if (isResultSet || call.getMoreResults()) {
     List<String> names = call.retrieveList("name", String.class);
@@ -63,8 +63,7 @@ try (SQLCall call = jdbc.call("{ call find_persons_by_name(?) }")) {
 }
 ```
 
-The *if* statement inside of the *try* block warrants some explanation. Some JDBC drivers will automatically return the first result set and indicate that they have done so by returning `true` from the `execute` method.  Others will 
-return `false` from `execute`, but a subsequent call to `getMoreResults` will return `true` indicating that a result set is available.  The example code should work correctly in either case.
+The *if* statement inside of the *try* block warrants some explanation. Some JDBC drivers will automatically return the first result set and indicate that they have done so by returning `true` from the `execute` method.  Others will return `false` from `execute`, but a subsequent call to `getMoreResults` will return `true` indicating that a result set is available.  The example code should work correctly in either case.
 
 Once we know that a result set is available, we have the same choices for handling it that we have when invoking a query:
 
