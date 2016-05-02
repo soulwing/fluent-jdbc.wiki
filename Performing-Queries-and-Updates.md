@@ -143,7 +143,7 @@ Normally, Fluent JDBC closes the underlying JDBC statement and database connecti
 
 However, sometimes you want to query or update the database repeatedly, using the same statement, with different parameters.  For these situations, the query and update builders provide a `repeatedly` method which is used to configure the query or update so that it can be executed as many times as needed.
 
-When configured for repeated execution, the SQL is parsed once, and the resulting JDBC statement object and associated connection are cached until the query or update is closed. This allows you to repeatedly execute the SQL statement, while passing different parameters to be bound before each execution of the the prepared statement.
+When configured for repeated execution, the SQL is parsed once, and the resulting JDBC statement object and associated connection are cached until the query or update is closed. This allows you to repeatedly execute the prepared SQL statement, while passing different parameters to be bound before each execution.
 
 Suppose you are importing information from a CSV file. For each line in the CSV file, you want to execute the same `INSERT` statement, with different values. This could be accomplished as follows:
 
@@ -165,8 +165,7 @@ try (CSVReader reader = new CSVReader(csvFile);
 }
 ```
 
-When a query or updater is configured for repeated execution, you must close it when it is no longer needed, so that the database connection and other JDBC  objects it holds can be released.  As shown here, a convenient way to make 
-certain it gets closed is to use the Java 7 *try-with-resources* construct.  Of course, you could also accomplish the same thing using a *try-finally* construct, in which you explicitly call the `close` method.
+When a query or updater is configured for repeated execution, you must close it when it is no longer needed, so that the database connection and other JDBC  objects it holds can be released.  As shown here, a convenient way to make certain it gets closed is to use the Java 7 *try-with-resources* construct.  Of course, you could also accomplish the same thing using a *try-finally* construct, in which you explicitly call the `close` method.
 
 ### Using Files for SQL Queries and Updates
 
