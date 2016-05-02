@@ -69,7 +69,7 @@ VALUES(3, 'Megan Marshall', 27);
 ```
 
 When executing a script, Fluent JDBC uses a single connection to execute
-every statement in the file.  Moreover, it configures the connection to
+every statement in the file.  Moreover, you can configure the connection to
 utilize auto-commit mode, so that each statement in the script is committed 
 on successful execution.  This enables Fluent JDBC to support an execution 
 mode in which all errors encountered while executing the script are ignored, 
@@ -96,6 +96,8 @@ If you wish to execute scripts in auto-commit mode, set the flag as follows:
 FluentJdbc jdbc = new FluentJdbc(dataSource);
 jdbc.setAutoCommit(true);
 ```
+
+**NOTE**: Fluent JDBC uses auto-commit mode only for script execution.
 
 ### Ignoring Errors During Script Execution
 
