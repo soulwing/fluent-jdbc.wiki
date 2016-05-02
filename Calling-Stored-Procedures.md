@@ -20,7 +20,7 @@ PROCEDURE add_person(IN name VARCHAR, IN age INTEGER, OUT id BIGINT) ...
 
 We can call this procedure as follows:
 ```
-try (SQLCall call = jdbc.call("{ call add_person(?, ?, ?) }")) {
+try (JdbcCall call = jdbc.call("{ call add_person(?, ?, ?) }")) {
   call.execute(
     Parameter.in("Megan Marshall"), 
     Parameter.in(29), 
