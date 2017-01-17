@@ -14,7 +14,7 @@ We can insert a row into table as follows.
 
 ```
 jdbc.update()
-    .using("INSERT INTO lob_demo(id, lob_data) VALUES(?)")
+    .using("INSERT INTO lob_demo(id, lob_data) VALUES(?, ?)")
     .execute(
         Parameter.with(1), 
         Parameter.with(new BlobHandler() {
