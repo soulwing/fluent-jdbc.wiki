@@ -10,7 +10,7 @@ Suppose we create a table with a single BLOB column.
 jdbc.execute("CREATE TABLE lob_demo (id INTEGER, lob_data BLOB )");
 ```
 
-We can insert a row into table as follows.
+We can insert a row into the table as follows.
 
 ```
 jdbc.update()
