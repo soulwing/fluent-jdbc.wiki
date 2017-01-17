@@ -1,6 +1,6 @@
 As of version 1.3.x, Fluent JDBC provides basic support for creating, updating, and retrieving large objects using a JDBC driver that includes the large object supported provided with JDBC 4 (Java 6).
 
-* [Inserting or Updating Large Objects(#inserting-or-updating-large-objects)
+* [Inserting or Updating Large Objects](#inserting-or-updating-large-objects)
 * [Retrieving Large Objects](#retrieving-large-objects)
 
 ## Inserting or Updating Large Objects
