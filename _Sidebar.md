@@ -1,6 +1,7 @@
 * [Getting Started] (Getting-Started)
 * [Executing SQL DDL and DML Statements] (Executing-SQL-DDL-and-DML-Statements)
 * [Performing Queries and Updates] (Performing-Queries-and-Updates)
+*    [Using Large Objects] (Using-Large-Objects)
 * [Calling Stored Procedures] (Calling-Stored-Procedures)
 * [JDBC Exception Handling] (JDBC-Exception-Handling)
 * [Using a Single Connection] (Using-a-Single-Connection)
