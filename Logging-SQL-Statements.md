@@ -33,5 +33,5 @@ FluentJdbc jdbc = new FluentJdbc(...);
 jdbc.setLogger(new FormattingJdbcLogger(new JuliJbdcLogger(logger)));
 ```
 
-See the [Javadocs] (http://soulwing.github.io/fluent-jdbc/maven-site/apidocs/org/soulwing/jdbc/logger/JdbcLogger.html)
+See the [Javadocs](http://soulwing.github.io/fluent-jdbc/maven-site/apidocs/org/soulwing/jdbc/logger/JdbcLogger.html)
 for complete details on logging and formatting.
