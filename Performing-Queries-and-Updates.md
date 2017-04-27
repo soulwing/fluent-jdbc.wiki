@@ -1,12 +1,12 @@
 Fluent JDBC provides an API that is based on the *builder* and *command* patterns for executing queries and updates.
 
-* [Performing Queries] (#performing-queries)
-  * [Retrieving and Mapping Rows] (#retrieving-and-mapping-rows)
-  * [Single Row Queries] (#single-row-queries)
-  * [Manipulating Result Sets Using a `ResultSetHandler`] (#manipulating-result-sets-using-a-resultsethandler)
-* [Performing Updates] (#performing-updates)
-* [Executing Queries and Updates Repeatedly] (#executing-queries-and-updates-repeatedly)
-* [Using Files for SQL Queries and Updates] (#using-files-for-sql-queries-and-updates)
+* [Performing Queries](#performing-queries)
+  * [Retrieving and Mapping Rows](#retrieving-and-mapping-rows)
+  * [Single Row Queries](#single-row-queries)
+  * [Manipulating Result Sets Using a `ResultSetHandler`](#manipulating-result-sets-using-a-resultsethandler)
+* [Performing Updates](#performing-updates)
+* [Executing Queries and Updates Repeatedly](#executing-queries-and-updates-repeatedly)
+* [Using Files for SQL Queries and Updates](#using-files-for-sql-queries-and-updates)
 
 ## Performing Queries
 
