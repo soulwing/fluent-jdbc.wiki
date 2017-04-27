@@ -3,12 +3,12 @@ Stored procedures can be called using Fluent JDBC's `call` method.  This method 
 Unlike the query and update builder objects, *every* call object is configured to support repeated execution with different parameter lists.  This is  necessitated by the way the JDBC API exposes the results of each invocation of
 a stored procedure on the `CallableStatement` object.
 
-Because _every_ call object supports [repeated execution] (Performing-Queries-and-Updates#executing-queries-and-updates-repeatedly) you **must** close a call object when it is no longer needed, by either invoking the `close` method or by nesting the call object in a *try-with-resources* construct.
+Because _every_ call object supports [repeated execution](Performing-Queries-and-Updates#executing-queries-and-updates-repeatedly) you **must** close a call object when it is no longer needed, by either invoking the `close` method or by nesting the call object in a *try-with-resources* construct.
 
-The JDBC specification allows the use of a vendor-independent syntax to call stored procedures, in addition to whatever call syntax is supported by your JDBC driver vendor. See the Javadocs for [CallableStatement] (http://docs.oracle.com/javase/7/docs/api/java/sql/CallableStatement.html) for details. For the sake of simplicity, the examples shown below use the vendor independent syntax, but you could also use whatever syntax is supported by the JDBC vendor in your own code.
+The JDBC specification allows the use of a vendor-independent syntax to call stored procedures, in addition to whatever call syntax is supported by your JDBC driver vendor. See the Javadocs for [CallableStatement](http://docs.oracle.com/javase/7/docs/api/java/sql/CallableStatement.html) for details. For the sake of simplicity, the examples shown below use the vendor independent syntax, but you could also use whatever syntax is supported by the JDBC vendor in your own code.
 
-* [Passing IN and OUT Parameters] (#passing-in-and-out-parameters)
-* [Procedures that Implicitly Return Result Sets] (#procedures-that-implicit-return-result-sets)
+* [Passing IN and OUT Parameters](#passing-in-and-out-parameters)
+* [Procedures that Implicitly Return Result Sets](#procedures-that-implicit-return-result-sets)
 
 ## Passing IN and OUT parameters
 
@@ -71,5 +71,5 @@ Once we know that a result set is available, we have the same choices for handli
 * extract a column value from each row (as shown here)
 * handle the result set yourself using a `ResultSetHandler`
 
-See the [Javadocs] (http://soulwing.github.io/fluent-jdbc/maven-site/apidocs/org/soulwing/jdbc/JdbcCall.html)
+See the [Javadocs](http://soulwing.github.io/fluent-jdbc/maven-site/apidocs/org/soulwing/jdbc/JdbcCall.html)
 for more details on handling return values from stored procedures.
