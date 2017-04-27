@@ -1,9 +1,9 @@
 The most common plain old SQL tasks are those that involve executing DDL statements (such as `CREATE TABLE`) or DML statements (such as `INSERT INTO`). Using Fluent JDBC, you can easily invoke single SQL statements, as well as SQL scripts.
 
-* [Executing a Single SQL Statement] (#executing-a-single-sql-statement)
-* [Executing an SQL Script] (#executing-an-sql-script)
-  * [Using Auto-Commit During Script Execution] (#using-auto-commit-during-script-execution)
-  * [Ignoring Errors During Script Execution] (#ignoring-errors-during-script-execution)
+* [Executing a Single SQL Statement](#executing-a-single-sql-statement)
+* [Executing an SQL Script](#executing-an-sql-script)
+  * [Using Auto-Commit During Script Execution](#using-auto-commit-during-script-execution)
+  * [Ignoring Errors During Script Execution](#ignoring-errors-during-script-execution)
 
 ## Executing a Single SQL statement
 
@@ -112,4 +112,4 @@ jdbc.setIgnoreErrors(true);
 ```
 
 Generally, ignoring errors is only effective when executing the script in 
-[auto-commit mode] (#using-auto-commit-when-executing-scripts).
+[auto-commit mode](#using-auto-commit-when-executing-scripts).
