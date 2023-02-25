@@ -48,7 +48,7 @@ Or any other file:
 jdbc.executeScript(ResourceSQLSource.with("file:/path/to/createSchema.sql"));
 ```
 
-Fluent JDBC can read SQL scripts for most database dialects.  Simply terminate
+Fluent JDBC can read SQL scripts for most database dialects. Simply terminate
 each statement with a semicolon (;).  A script can contain single-line or block
 comments, too.  For example:
 
@@ -68,6 +68,9 @@ VALUES(3, 'Megan Marshall', 27);
 */
 ```
 
+As of version 2, Fluent JDBC's `executeScript` supports statements with
+block constructs such as those used in defining stored procedures.
+
 When executing a script, Fluent JDBC uses a single connection to execute
 every statement in the file.  Moreover, you can configure the connection to
 utilize auto-commit mode, so that each statement in the script is committed 
@@ -75,12 +78,18 @@ on successful execution.  This enables Fluent JDBC to support an execution
 mode in which all errors encountered while executing the script are ignored, 
 which is useful in schema drop-create scenarios.
 
-> **NOTE**:
-> At this time, the script parser used by `executeScript` does not support 
-> statements with block constructs containing multiple valid SQL statements, 
-> such as those used in defining stored procedures.  This will be addressed 
-> in a future version. Meanwhile, you should use the `execute` method for
-> DDL statements that define stored procedures.
+### Support for PostgreSQL Dollar-Quoted String Constants
+
+One extension to the SQL syntax supported by PostgreSQL is an alternate means
+of delimiting string constants known as "dollar quoting" as described in the 
+PostgreSQL [Lexical Structure](https://www.postgresql.org/docs/11/sql-syntax-lexical.html) documentation.
+
+In order to successfully using PostgreSQL syntax in your scripts, you'll need
+to specify the `PostgresScanner` instance when creating an `SQLSource`. For example,
+
+```
+jdbc.executeScript(ResourceSQLSource.with("file:/path/to/postgresFunctionDefn.sql"), PostgresScanner.INSTANCE);
+```
 
 ### Using Auto-Commit During Script Execution
 
