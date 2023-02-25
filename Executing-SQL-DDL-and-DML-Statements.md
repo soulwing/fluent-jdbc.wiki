@@ -2,6 +2,7 @@ The most common plain old SQL tasks are those that involve executing DDL stateme
 
 * [Executing a Single SQL Statement](#executing-a-single-sql-statement)
 * [Executing an SQL Script](#executing-an-sql-script)
+  * [Support for PostgreSQL Dollar-Quoted String Constants](#support-for-postgresql-dollar-quoted-string-constants)
   * [Using Auto-Commit During Script Execution](#using-auto-commit-during-script-execution)
   * [Ignoring Errors During Script Execution](#ignoring-errors-during-script-execution)
 
