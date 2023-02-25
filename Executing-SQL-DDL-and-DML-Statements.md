@@ -89,7 +89,9 @@ In order to successfully using PostgreSQL syntax in your scripts, you'll need
 to specify the `PostgresScanner` instance when creating an `SQLSource`. For example,
 
 ```
-jdbc.executeScript(ResourceSQLSource.with("file:/path/to/postgresFunctionDefn.sql"), PostgresScanner.INSTANCE);
+jdbc.executeScript(
+    ResourceSQLSource.with("file:/path/to/postgresFunctionDefn.sql"), 
+        PostgresScanner.INSTANCE));
 ```
 
 ### Using Auto-Commit During Script Execution
