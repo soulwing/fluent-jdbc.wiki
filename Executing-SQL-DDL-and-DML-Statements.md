@@ -85,7 +85,7 @@ One extension to the SQL syntax supported by PostgreSQL is an alternate means
 of delimiting string constants known as "dollar quoting" as described in the 
 PostgreSQL [Lexical Structure](https://www.postgresql.org/docs/11/sql-syntax-lexical.html) documentation.
 
-In order to successfully using PostgreSQL syntax in your scripts, you'll need
+In order to successfully use PostgreSQL syntax in your scripts, you'll need
 to specify the `PostgresScanner` instance when creating an `SQLSource`. For example,
 
 ```
