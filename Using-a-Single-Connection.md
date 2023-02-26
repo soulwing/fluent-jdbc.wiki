@@ -1,4 +1,4 @@
-Some JDBC frameworks/libraries want to fully manage connection state, by providing `Connection` objects to your code, instead of allowing you to obtain connections from a `DataSource` as needed. [Flyway] http://flywaydb.org)
+Some JDBC frameworks/libraries want to fully manage connection state, by providing `Connection` objects to your code, instead of allowing you to obtain connections from a `DataSource` as needed. [Flyway](http://flywaydb.org)
 is an example -- when you write a `JdbcMigration`, the `migrate` method gets a connection object that it must use to do its work.
 
 In this case, you can construct a `FluentJdbc` instance using the connection object, instead of a data source. Fluent JDBC will use the single connection that was provided to it for all JDBC operations you perform using that instance. Fluent JDBC will not close this connection -- the creator of the connection is responsible for closing it.
